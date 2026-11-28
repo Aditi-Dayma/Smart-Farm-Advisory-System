@@ -43,6 +43,7 @@ logs/
 
 # Large Model weights & raw image caches (keep tracked code and configs)
 models/*.h5
+!models/disease_model.h5
 models/*.joblib
 models/*.pkl
 !models/crop_best_model.pkl
