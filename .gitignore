@@ -45,9 +45,11 @@ logs/
 models/*.h5
 models/*.joblib
 models/*.pkl
+!models/crop_best_model.pkl
 data/raw/plantvillage/
 data/raw/crop_recommendation/
 data/processed/
+data/interim/
 
 # OS / Editor files
 .DS_Store

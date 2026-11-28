@@ -61,6 +61,11 @@ def lambda_handler(event, context):
         crop = farm.get("crop", "rice")
         area_ha = float(farm.get("area_hectares", 1.0))
         phone_number = farm.get("phone_number")
+        
+        # User-configured schedule and thresholds from application
+        custom_threshold = float(farm.get("depletion_threshold", 50.0))
+        rain_skip_limit = float(farm.get("rain_skip_threshold", 10.0))
+        frequency = farm.get("schedule_frequency", "daily")
 
         weather = fetch_weather(lat, lon)
         et0 = weather["et0"]
@@ -70,7 +75,9 @@ def lambda_handler(event, context):
         kc = 1.1 if crop.lower() == "rice" else 0.8
         etc = et0 * kc
         net_deficit_mm = max(0.0, etc - rain)
-        should_irrigate = net_deficit_mm > 5.0 and rain < 10.0
+        
+        # Trigger based on user-defined threshold and rain skip limit
+        should_irrigate = (net_deficit_mm > (custom_threshold / 10.0)) and (rain < rain_skip_limit)
 
         amount_mm = net_deficit_mm if should_irrigate else 0.0
         volume_liters = amount_mm * area_ha * 10000
